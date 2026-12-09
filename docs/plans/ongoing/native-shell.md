@@ -223,6 +223,9 @@ unbounded content-duplication one, and the whole architecture exists to avoid it
 2. **Does the adult panel ever run on the classroom display itself?** If it
    never does, the aged-browser objection to React Native Web disappears and
    option B becomes the better call for the adult UI. Product question.
+   Álvaro, 2026-12-09: decide later; the auth packages are built now and sign-in follows
+   two thin view layers meanwhile ([backend-and-adult-auth.md](../ready/backend-and-adult-auth.md)).
+   The answer is due before slice B.
 
 ## Not in scope
 

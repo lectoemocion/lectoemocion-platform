@@ -2,7 +2,7 @@
 
 **Priority:** medium
 **Gate:** none
-**Next:** scaffold `packages/auth-core` with its session-machine unit tests first, then `packages/firebase` with emulator Rules tests
+**Next:** scaffold `packages/auth-core` with its session-machine unit tests first, then `packages/firebase` with emulator Rules tests. The screens wait on whether the adult panel ever runs on the classroom display (decided 2026-12-09: decide later); if still unanswered when the worker reaches them, it follows «Where the code lives» (two thin view layers) for sign-in only
 
 The first of four slices that together give the product accounts, child records
 kept on the phone and the web, uploaded photos and recordings, and a QR that
@@ -34,6 +34,19 @@ and after all of that, including on a device that has never had a network
 connection.
 
 ## Decisions this records
+
+### The adult UI's shape waits; the packages do not (Álvaro, 2026-12-09)
+
+Asked whether the adult panel will ever run in the classroom display's browser (two
+thin view layers, as «Where the code lives» says) or never (one React Native UI, also
+rendered on the web through React Native Web), Álvaro chose **decide later, and build
+the packages now** (/advance decision 23, option C). `packages/auth-core` and
+`packages/firebase` with its Rules land first: they are the same under both answers. If
+there is still no answer when the worker reaches the screens, it follows the two thin
+view layers for sign-in only, which is small, and the question stays open in
+[native-shell.md](../ongoing/native-shell.md) (open question 2). The answer is due
+before slice B, where the adult screens grow; if it becomes React Native Web, the
+sign-in screens are rewritten once.
 
 ### Play is never blocked on identity
 
