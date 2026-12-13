@@ -1,5 +1,8 @@
 # ADR 0014: Supplied art is rendered, not unwrapped
 
+**Summary:** Supplied container SVG art is always rendered, never unwrapped, and the importer refuses a character that comes out fully opaque.
+**Binds:** scripts/import-world-art.mjs, scripts/lib/remove-white-background.mjs
+
 Date: 2026-08-09  
 Status: Accepted
 

@@ -1,5 +1,8 @@
 # ADR 0010: One template may require a roster
 
+**Summary:** Only name-book may require a roster, declared in TEMPLATES_NEEDING_ROSTER; with no roster its chapter shows locked with an adult-facing reason.
+**Binds:** packages/template-sdk/src/templateDefinition.ts, packages/template-catalog/src/mediaUrl.ts, packages/resource-schema/src/nameBookPage.ts, apps/player-web/src/world/devRoster.ts
+
 Date: 2026-08-07  
 Status: Accepted
 

@@ -1,5 +1,8 @@
 # ADR 0003: Runtime, distribution, and animation authoring
 
+**Summary:** One web player (Phaser, 1080p logical) runs on every surface: the panel's browser and embedded in an Expo shell; choreography in code, art as swappable media.
+**Binds:** apps/player-web/public/probe.html, apps/mobile/**
+
 Date: 2026-08-04  
 Status: Accepted, contingent on classroom-panel verification (see "Revisit
 when")

@@ -1,5 +1,7 @@
 # ADR 0001: Platform foundations
 
+**Summary:** A TypeScript monorepo with engine-neutral resource schemas and deterministic predefined templates; no AI generation, and gameplay is implemented once.
+
 Date: 2026-07-09  
 Status: Partially superseded on 2026-08-04 by
 [ADR 0003](0003-runtime-and-animation.md)

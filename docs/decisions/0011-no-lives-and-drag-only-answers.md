@@ -1,5 +1,8 @@
 # ADR 0011: No lives, and answering is a drag
 
+**Summary:** No round can be lost and there are no lives; a game that offers drag places cards by drag only, keeping tap free for audio.
+**Binds:** packages/template-sdk/src/rules/**
+
 Date: 2026-08-07  
 Status: Accepted
 

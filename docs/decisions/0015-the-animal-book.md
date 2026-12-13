@@ -1,5 +1,8 @@
 # ADR 0015: The animal book, and one animal per chapter
 
+**Summary:** Each chapter grants exactly one animal, unique across chapters; the collection is a one-page book layered over the world, and a content change re-awards.
+**Binds:** packages/resource-schema/src/worldSchema.ts
+
 Date: 2026-09-30  
 Status: Accepted
 

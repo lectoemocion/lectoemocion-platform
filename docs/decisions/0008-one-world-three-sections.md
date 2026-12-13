@@ -1,5 +1,8 @@
 # ADR 0008: One flat world, under three authored sections
 
+**Summary:** The world is a flat list of chapters, each with a required authored surface (juegos or recursos); no regions or map, and a chapter is a 4:3 card.
+**Binds:** packages/resource-schema/src/worldSchema.ts, apps/player-web/src/world/worldView.ts
+
 Date: 2026-08-07  
 Status: Accepted
 

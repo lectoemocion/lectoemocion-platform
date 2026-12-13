@@ -1,5 +1,8 @@
 # ADR 0006: "Published" means reachable by a user
 
+**Summary:** A template or manifest version is published, and so immutable, once a user can reach it; until then a draft version may be changed or deleted.
+**Binds:** packages/template-catalog/src/publishedVersions.test.ts
+
 Date: 2026-08-05  
 Status: Accepted
 

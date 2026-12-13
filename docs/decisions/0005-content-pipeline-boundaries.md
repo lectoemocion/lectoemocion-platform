@@ -1,5 +1,8 @@
 # ADR 0005: Content pipeline boundaries
 
+**Summary:** Packages depend one way (domain to player-web); closed TypeBox manifests are validated at the player; templates are pure data; selection is seeded.
+**Binds:** packages/resource-schema/src/**, packages/template-sdk/src/participantSelection.ts, apps/player-web/src/game/**
+
 Date: 2026-08-05  
 Status: Accepted
 

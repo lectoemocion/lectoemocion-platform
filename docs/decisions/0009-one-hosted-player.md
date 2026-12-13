@@ -1,5 +1,8 @@
 # ADR 0009: One hosted player, cached on the device
 
+**Summary:** One player hosted on Firebase Hosting serves the panel and the native shell; the shell bundles no copy and the device caches it after a first networked launch.
+**Binds:** firebase.json, scripts/verify-deployment.mjs, apps/mobile/src/env.d.ts
+
 Date: 2026-08-07  
 Status: Accepted, contingent on the first-launch assumption (see "Revisit when")
 

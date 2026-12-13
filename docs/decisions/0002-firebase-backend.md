@@ -1,5 +1,8 @@
 # ADR 0002: Use Firebase for the initial backend
 
+**Summary:** Firebase is the backend: adult-only Auth, Firestore/Storage/Functions in europe-southwest1, children get no accounts, SDK only behind typed services.
+**Binds:** firebase.json, scripts/check-firebase-boundary.mjs
+
 Date: 2026-07-09  
 Status: Accepted for planning
 

@@ -1,5 +1,8 @@
 # ADR 0012: Prizes and the star meter
 
+**Summary:** Stars fill a derived meter toward an adult-set group goal that awards a child-owned gift; nothing is spent; one birth-year gate guards the adult area.
+**Binds:** packages/domain/src/prize.ts, apps/player-web/src/world/prizes.ts, apps/player-web/src/world/prizeStore.ts, apps/player-web/src/app/AdultGate.tsx
+
 Date: 2026-08-08  
 Status: Accepted
 

@@ -1,5 +1,8 @@
 # ADR 0013: Child profiles, and the drawer that names who is playing
 
+**Summary:** Up to eight local child profiles; the profile id is the progress namespace and the starter keeps id local; adult edits are gated, switching is not.
+**Binds:** apps/player-web/src/profiles/**, scripts/check-child-namespace.mjs, scripts/check-adult-gate.mjs
+
 Date: 2026-08-08  
 Status: Accepted
 

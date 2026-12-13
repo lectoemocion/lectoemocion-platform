@@ -1,5 +1,8 @@
 # ADR 0004: Every invariant is executable
 
+**Summary:** Every invariant has an executable check in pnpm check, with a rule test proving it fails; a guardrail is never weakened to let a change pass.
+**Binds:** scripts/rules.mjs, scripts/rules.test.ts, scripts/guardrails.mjs, scripts/check-*.mjs, tsconfig.base.json
+
 Date: 2026-08-04  
 Status: Accepted
 

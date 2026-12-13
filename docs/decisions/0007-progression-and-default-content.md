@@ -1,5 +1,8 @@
 # ADR 0007: Progression and default content
 
+**Summary:** Every slot carries its default; unlock state is derived from completions, never stored; templates get a callback and never see progress.
+**Binds:** packages/resource-schema/src/participantSlot.ts, apps/player-web/src/world/progressStore.ts, scripts/check-progress-boundary.mjs
+
 Date: 2026-08-05  
 Status: Accepted, amended by
 [ADR 0010](0010-one-template-may-require-a-roster.md)
