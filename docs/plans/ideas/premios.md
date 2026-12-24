@@ -1,7 +1,7 @@
 # Premios: real-world rewards a child buys with letriestrellas
 
 **Priority:** low
-**Gate:** blocked:adult accounts (slice A, [backend-and-adult-auth.md](../ready/backend-and-adult-auth.md)) and an adult gate on the menu
+**Gate:** blocked:adult accounts (slice A, [backend-and-adult-auth.md](../ongoing/backend-and-adult-auth.md)) and an adult gate on the menu
 **Next:** close PR #2 with a comment pointing here (decided by Álvaro, 2026-12-09; not yet done); revisit once adult accounts land
 
 ## Decision

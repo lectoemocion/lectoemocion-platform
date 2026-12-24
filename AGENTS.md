@@ -78,6 +78,7 @@ apps/mobile/               Expo native shell and embedded player
 apps/player-web/           React shell and Phaser 4 player
 functions/                 Firebase Functions v2
 packages/domain/           domain records and policies
+packages/auth-core/        session state machine and sign-in orchestration
 packages/resource-schema/  versioned engine-neutral manifests
 packages/template-sdk/     template contract
 packages/template-catalog/ product-authored resources
