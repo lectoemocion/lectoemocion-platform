@@ -1,5 +1,6 @@
 export { assertNever } from "./assertNever";
 export type { ChildRecord } from "./childRecord";
+export type { Session } from "./session";
 export {
   checkCustomPrize,
   checkPrizeGoal,
