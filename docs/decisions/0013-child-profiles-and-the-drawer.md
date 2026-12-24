@@ -180,7 +180,7 @@ child's device.
 
 - **Accounts arrive.** A profile becomes a child record under a group and the
   store behind the interface is replaced without the UI changing. See
-  `docs/plans/ready/backend-and-adult-auth.md`, which supersedes this for the
+  `docs/plans/ongoing/backend-and-adult-auth.md`, which supersedes this for the
   hosted case.
 - **Deleting a child has to take everything of theirs.** `LocalProfileStore`
   removes `storageKey(id)`; the gifts and prize pictures owed by

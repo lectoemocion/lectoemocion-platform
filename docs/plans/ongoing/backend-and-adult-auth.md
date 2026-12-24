@@ -2,7 +2,77 @@
 
 **Priority:** medium
 **Gate:** none
-**Next:** scaffold `packages/auth-core` with its session-machine unit tests first, then `packages/firebase` with emulator Rules tests. The screens wait on whether the adult panel ever runs on the classroom display (decided 2026-12-09: decide later); if still unanswered when the worker reaches them, it follows «Where the code lives» (two thin view layers) for sign-in only
+**Next:** build `packages/firebase` (app, auth adapter behind `AuthGateway`, converters, services) with its emulator Rules tests
+**Landed:** none
+
+## Handoff
+
+`packages/auth-core` and the `Session` union in `packages/domain` exist and are
+unit-tested against a fake gateway. Nothing imports them yet and no Firebase
+code exists. `packages/firebase` implements the port in
+`packages/auth-core/src/authGateway.ts`; the promises an adapter must keep are
+written on it.
+
+The screens are still waiting on open question 2 of
+[native-shell.md](native-shell.md). If it is unanswered when the worker reaches
+them, it follows «Where the code lives» (two thin view layers) for sign-in only.
+
+Picks made while building `auth-core`, where the design below is silent. Each is
+pinned by a test and cheap to change until a screen depends on it:
+
+- **Email is two methods**, `email-create` and `email-sign-in`. Linking an email
+  credential creates an account, so with one method a mistyped address on a
+  sign-in form would make a new account.
+- **`email-create` against an address already in use is only reported.** Google
+  and Apple sign in to the existing account instead, as «Flows» says.
+- **A session cache that cannot be read stays `local`** and does not sign in
+  anonymously, which could replace an adult's session.
+- **After a sign-out, neither `reconnect` nor `start` signs in anonymously**
+  until the next cold start.
+- **Signing out without an adult does nothing** and answers `not-signed-in`, so a
+  device's uid is never dropped.
+- **Signing in over an adult is a programming error**: sign out first.
+- **Which provider code means what** is `AUTH_FAILURE_BY_CODE` in
+  `authFailure.ts`. `auth/weak-password` and `auth/popup-blocked` fit none of the
+  six cases and are `unknown`. Whoever builds the screens decides whether they
+  need their own case, since `unknown` gives an adult nothing to act on.
+
+`auth-core` cannot see progress, and the player keys progress by profile id. So
+"preserves both progress keys" is proved there only as "nothing is signed out or
+deleted, and both account ids are named" (`leftBehind`). The storage-level test
+belongs to the step that wires the player.
+
+## File Structure
+
+```text
+packages/domain/src/session.ts            done: the Session union
+packages/auth-core/src/authFailure.ts     done: AuthFailure, classifyAuthError
+packages/auth-core/src/authGateway.ts     done: SignInMethod, the AuthGateway port
+packages/auth-core/src/sessionMachine.ts  done: createSessionMachine
+packages/domain/src/                      Account, Group, PersonalisationState
+packages/firebase/                        new: laid out under «Where the code lives»
+firestore.rules, firebase.json            new rules, and the emulator config
+scripts/rules.mjs, scripts/rules.test.ts  the raw-auth-error rule and its test
+apps/player-web/src/auth/                 new: web screens
+apps/mobile/src/auth/                     new: native screens
+```
+
+## Tasks
+
+- [x] `packages/auth-core` and `Session`, with unit tests
+- [ ] `packages/firebase`:
+  - [ ] `Account`, `Group` and `PersonalisationState` in `packages/domain`, with
+        their converters and services
+  - [ ] Rules and their emulator tests, each denial paired with a legitimate write
+  - [ ] The `AuthGateway` adapter
+  - [ ] The guardrail that keeps raw auth errors out of screens and logs, in
+        `scripts/rules.mjs` with its case in `scripts/rules.test.ts`. It is not
+        in place yet: until then only the closed return type of
+        `classifyAuthError` and its tests keep the payload in
+- [ ] Sign-in screens in both apps, wired to the session machine, with the
+      storage-level test that both progress histories survive a credential
+      already in use
+- [ ] The documents under «Documents this change rewrites», with the identity ADR
 
 The first of four slices that together give the product accounts, child records
 kept on the phone and the web, uploaded photos and recordings, and a QR that
@@ -44,7 +114,7 @@ the packages now** (/advance decision 23, option C). `packages/auth-core` and
 `packages/firebase` with its Rules land first: they are the same under both answers. If
 there is still no answer when the worker reaches the screens, it follows the two thin
 view layers for sign-in only, which is small, and the question stays open in
-[native-shell.md](../ongoing/native-shell.md) (open question 2). The answer is due
+[native-shell.md](native-shell.md) (open question 2). The answer is due
 before slice B, where the adult screens grow; if it becomes React Native Web, the
 sign-in screens are rewritten once.
 

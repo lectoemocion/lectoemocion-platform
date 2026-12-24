@@ -79,7 +79,7 @@ wrong project: `.firebaserc` pins the target, so the failure is loud.
 
 Deploying publishes product-authored default content. The player keeps progress
 and prize images in the browser, so nothing a tester enters leaves their device.
-This stays true only until the [backend](docs/plans/ready/backend-and-adult-auth.md)
+This stays true only until the [backend](docs/plans/ongoing/backend-and-adult-auth.md)
 lands; a public URL is acceptable now because there is nothing personal behind
 it.
 

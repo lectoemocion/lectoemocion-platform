@@ -38,7 +38,7 @@ As of `ce99351` (2026-11-21, re-checked 2026-11-22: `origin/main` has not moved)
   styles never followed — every one of them is still styled from `styles.css`.
 - Two numbers that must agree live in different files: `STAMP_VISIBLE_MS` in `App.tsx` says
   it "agrees with the `book-stamp` animation in `styles.css`".
-- More screens are coming: `docs/plans/ready/backend-and-adult-auth.md` adds
+- More screens are coming: `docs/plans/ongoing/backend-and-adult-auth.md` adds
   `apps/player-web/src/auth/` React screens to this shell.
 
 What must not move, and why:
@@ -99,7 +99,7 @@ Expected result: `App.tsx` drops from 1,573 to roughly 900 lines (the 530 lines 
 components and the roughly 160-line world render leave; the state and its comments stay);
 `styles.css` from 2,274 to a few hundred.
 
-Builds before `docs/plans/ready/backend-and-adult-auth.md` if that is still unstarted, so
+Builds before `docs/plans/ongoing/backend-and-adult-auth.md` if that is still unstarted, so
 its screens arrive in the new layout; it does not depend on it either way.
 
 `docs/plans/ideas/take-home-animal-book.md` adds one block to the adult area and a
