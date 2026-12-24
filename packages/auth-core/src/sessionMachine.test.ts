@@ -495,6 +495,40 @@ describe("one operation at a time", () => {
   });
 });
 
+/** The part of Node used below. This package has no Node types on purpose. */
+type RejectionListener = (reason: unknown) => void;
+declare const process: {
+  listeners(event: "unhandledRejection"): RejectionListener[];
+  on(event: "unhandledRejection", listener: RejectionListener): void;
+  off(event: "unhandledRejection", listener: RejectionListener): void;
+};
+
+/**
+ * Waits for the `count` rejections that `act` leaves unhandled, taking them
+ * from Vitest, which would fail the run for them.
+ */
+async function unhandledDuring(
+  count: number,
+  act: () => Promise<void>
+): Promise<unknown[]> {
+  const event = "unhandledRejection";
+  const reporters = process.listeners(event);
+  const unhandled: unknown[] = [];
+  const collect: RejectionListener = (reason) => {
+    unhandled.push(reason);
+  };
+  process.on(event, collect);
+  for (const reporter of reporters) process.off(event, reporter);
+  try {
+    await act();
+    await expect.poll(() => unhandled.length).toBe(count);
+  } finally {
+    for (const reporter of reporters) process.on(event, reporter);
+    process.off(event, collect);
+  }
+  return unhandled;
+}
+
 describe("subscribe", () => {
   it("tells listeners about each change and nothing else", async () => {
     const { gateway } = fakeGateway({ signIn: rejecting(OFFLINE) });
@@ -536,5 +570,29 @@ describe("subscribe", () => {
 
     expect(left).toEqual([]);
     expect(stayed).toEqual([DEVICE]);
+  });
+
+  it("keeps a listener that throws out of the outcome and of the others", async () => {
+    const { machine } = await machineIn(DEVICE, {
+      link: rejecting(IN_USE)
+    });
+    const fault = new Error("listener fault");
+    const seen: Session[] = [];
+    machine.subscribe(() => {
+      throw fault;
+    });
+    machine.subscribe((session) => seen.push(session));
+
+    const unhandled = await unhandledDuring(2, async () => {
+      await expect(machine.signIn(GOOGLE)).resolves.toEqual({
+        kind: "signed-in",
+        session: EXISTING,
+        leftBehind: DEVICE.accountId
+      });
+      await expect(machine.signOut()).resolves.toEqual({ kind: "signed-out" });
+    });
+
+    expect(seen).toEqual([EXISTING, LOCAL]);
+    expect(unhandled).toEqual([fault, fault]);
   });
 });

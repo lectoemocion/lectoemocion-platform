@@ -46,7 +46,12 @@ export type SessionListener = (session: Session) => void;
 export interface SessionMachine {
   /** Always answers at once: play never waits for an identity. */
   current(): Session;
-  /** Calls `listener` after each change. Returns the way to stop. */
+  /**
+   * Calls `listener` after each change. Returns the way to stop.
+   *
+   * A listener that throws surfaces as an unhandled rejection. It does not
+   * change what the operation answers, nor keep the others from being told.
+   */
   subscribe(listener: SessionListener): () => void;
   /**
    * Finds this device's session: the cached one, else a new anonymous one.
@@ -59,6 +64,17 @@ export interface SessionMachine {
   signIn(method: SignInMethod): Promise<SignInOutcome>;
   /** Signs an adult out to `local`. A device keeps its uid. */
   signOut(): Promise<SignOutOutcome>;
+}
+
+function notify(listener: SessionListener, session: Session): void {
+  try {
+    listener(session);
+  } catch (error) {
+    // The session has already changed, so this is not the operation's failure:
+    // a caller told so would lose `leftBehind`. Nobody else holds the error
+    // either, so it is left unhandled for the host to report.
+    void Promise.reject(error);
+  }
 }
 
 function failed(error: unknown): AuthFailed {
@@ -74,7 +90,7 @@ export function createSessionMachine(gateway: AuthGateway): SessionMachine {
 
   function change(next: Session): void {
     session = next;
-    for (const listener of [...listeners]) listener(next);
+    for (const listener of [...listeners]) notify(listener, next);
   }
 
   function inTurn<Result>(operation: () => Promise<Result>): Promise<Result> {
